@@ -11,7 +11,7 @@
 	<script src="{% static 'todo/js/bootstrap-datepicker.js' %}" type="text/javascript" charset="utf-8" async defer></script>
 	<script src="{% static 'todo/js/todo.js' %}" type="text/javascript" charset="utf-8" async defer></script>
 	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/bootstrap.css' %}" />
-	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/style.css' %}" />
+	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/styles.css' %}" />
 	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/bootstrap-datepicker.css' %}" />
 	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/fontawesome-all.css' %}" />
 
@@ -22,7 +22,7 @@
 	
 
 	<div class="container">
-		<form action="{/todo/add_task/}" method="POST">
+		<form action="{% url 'add_task' %}" method="POST">
 			{% csrf_token %}
 			<div class="form-group">
 				<label for="taskDescription1">Task Description</label>
@@ -42,6 +42,7 @@
 				        <span class="far fa-calendar-alt fa-2x p-1"></span>
 				    </div>
 				</div>
+				{{ form.complete.as_hidden }}
 				<button type="submit" value="Submit" class="mt-3 ml-1 btn btn-primary">Submit</button>
 			</div>
 		</form>
