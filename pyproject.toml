@@ -1,17 +1,21 @@
-[tool.poetry]
-name = "django_todo"
+[project]
+name = "django-todo"
 version = "0.1.0"
-description = ""
-authors = ["jdinx <39510742+jdinx@users.noreply.github.com>"]
-
-[tool.poetry.dependencies]
-python = "^3.8.5"
-django = "^3.1.3"
-gunicorn = "^20.1.0"
-whitenoise = "^6.2.0"
-
-[tool.poetry.dev-dependencies]
+description = "A small Django todo application."
+readme = "README.md"
+requires-python = ">=3.8.5"
+authors = [
+  { name = "jdinx", email = "39510742+jdinx@users.noreply.github.com" },
+]
+dependencies = [
+  "django>=3.1.3,<4",
+  "gunicorn>=20.1.0,<21",
+  "whitenoise>=6.2.0,<7",
+]
 
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true

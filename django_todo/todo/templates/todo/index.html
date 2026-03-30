@@ -11,28 +11,29 @@
 	<script src="{% static 'todo/js/bootstrap-datepicker.js' %}" type="text/javascript" charset="utf-8" async defer></script>
 	<script src="{% static 'todo/js/todo.js' %}" type="text/javascript" charset="utf-8" async defer></script>
 	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/bootstrap.css' %}" />
-	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/style.css' %}" />
+	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/styles.css' %}" />
 	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/bootstrap-datepicker.css' %}" />
 	<link rel="stylesheet" type="text/css" href="{% static 'todo/css/fontawesome-all.css' %}" />
 
 	<title>To Do List</title>
 </head>
 	<body class="bg-light">
-		<div class="container-fluid p-5 bg-light">
-			<nav class="navbar navbar-dark bg-dark">
-				<ul class="nav">
-					<button class="btn btn-primary navbar-btn m-1" data-toggle="modal" data-target="#myModal">Add Task</button>
-					<li class="nav-item">
-					<a class="nav-link active" href="/todo/">Current</a>
-					</li>
-					<li class="nav-item">
-					<a class="nav-link" href="/todo/completed/">Completed</a>
-					</li>
-					<li class="nav-item">
-					<a class="nav-link" href="/todo/all">All</a>
-					</li>
-				</ul>
-			</nav>		
+		<div class="todo-shell container-fluid bg-light">
+			<header class="todo-header shadow-sm">
+				<div class="todo-header-copy">
+					<p class="todo-eyebrow">Task Dashboard</p>
+					<h1 class="todo-title">To Do List</h1>
+					<p class="todo-subtitle">Keep active work visible, completed work close by, and everything easy to scan.</p>
+				</div>
+				<div class="todo-header-actions">
+					<nav class="todo-view-switch" aria-label="Task views">
+						<a class="todo-view-link{% if view_name == 'index' %} is-active{% endif %}" href="{% url 'index' %}">Current</a>
+						<a class="todo-view-link{% if view_name == 'completed' %} is-active{% endif %}" href="{% url 'completed' %}">Done</a>
+						<a class="todo-view-link{% if view_name == 'all' %} is-active{% endif %}" href="{% url 'all' %}">All</a>
+					</nav>
+					<button class="btn btn-primary todo-add-button" data-toggle="modal" data-target="#myModal">Add Task</button>
+				</div>
+			</header>
 			
 			<!-- Modal -->
 			<div id="myModal" class="modal fade" role="dialog">
@@ -47,7 +48,7 @@
 					        	
 					      		</div>
 					      		<div class="modal-body">   			
-					      			<form action="/todo/add_task/" method="POST">
+					      			<form action="{% url 'add_task' %}" method="POST">
 					      				{% csrf_token %}
 										<div class="form-group">
 								    		<label for="taskDescription1">Task Description</label>
@@ -77,8 +78,8 @@
 					    	</div>
 			  	</div>
 			</div>
-			<div class="grid-container pl-2">	
-				<div class="task-list row d-flex">
+			<div class="task-list-container px-2 py-3">	
+				<div class="task-grid">
 					{% block tasks %}
 						{% include "todo/current_tasks.html" %}
 					{% endblock %}

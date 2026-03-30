@@ -1,129 +1,300 @@
-body{
-	background-color: #F5F5F5;
-}
-h1 {
-
-}
-div.task-table{
-  padding: 5px;
-  margin-right: 20px;
-  margin-left: 20px;
+body {
+	background: #eef2f5;
+	color: #1f2933;
 }
 
-.grid-container{
-	padding: 15px;
+.todo-shell {
+	padding: 1.5rem 1.5rem 2rem;
+}
+
+.todo-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+	margin-bottom: 1.25rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: 20px;
+	background: linear-gradient(135deg, #17324d 0%, #28527a 100%);
+	color: #f5f8fb;
+}
+
+.todo-header-copy {
+	max-width: 42rem;
+}
+
+.todo-eyebrow {
+	margin: 0 0 0.35rem;
+	font-size: 0.76rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(245, 248, 251, 0.76);
+}
+
+.todo-title {
+	margin: 0;
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.todo-subtitle {
+	margin: 0.45rem 0 0;
+	max-width: 34rem;
+	font-size: 0.98rem;
+	line-height: 1.5;
+	color: rgba(245, 248, 251, 0.84);
+}
+
+.todo-header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.85rem;
+}
+
+.todo-view-switch {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	padding: 0.35rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.todo-view-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.25rem;
+	padding: 0.45rem 0.95rem;
+	border-radius: 999px;
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: rgba(245, 248, 251, 0.86);
+	text-decoration: none;
+	transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.todo-view-link:hover,
+.todo-view-link:focus {
+	color: #ffffff;
+	text-decoration: none;
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.todo-view-link.is-active {
+	background: #ffffff;
+	color: #17324d;
+}
+
+.todo-add-button {
+	min-height: 2.8rem;
+	padding-left: 1rem;
+	padding-right: 1rem;
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+.task-list-container {
+	padding: 0;
+}
+
+.task-grid {
 	display: grid;
-	grid-template-columns: auto auto auto auto;
-	grid-template-rows: auto auto auto auto auto auto auto auto;
-	justify-content: stretch;
-	grid-template-areas: "header header header header"
-						"button button button button"
-						"tasks tasks tasks tasks"
-						"tasks tasks tasks tasks"
-						"tasks tasks tasks tasks"
-						"tasks tasks tasks tasks"
-						"tasks tasks tasks tasks"
-						"tasks tasks tasks tasks";
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 0.95rem;
+	align-items: stretch;
 }
 
-.header{
-	grid-area: header;
-	padding: 4px;
-  	font-style: italic;
-  	font-family: Arial;
+.task-card {
+	min-height: 150px;
+	padding: 0.95rem 1rem;
+	border: 1px solid #d5dee7;
+	border-radius: 18px;
+	background: #ffffff;
+	box-shadow: 0 6px 18px rgba(23, 50, 77, 0.08);
 }
 
-button.add-task-button{
-	grid-area: button;
-	margin: 12px;
-	border-radius: 8px;
-	color: WHITE;
-	font-size: 16px;
-	font-weight: bold;
-	padding: 12px 28px;
-	background-color: BLUE;
-	border-color: BLACK;
-
+.task-card.is-complete {
+	background: #f8fafb;
+	border-color: #dbe3ea;
 }
 
-.task-list{
-	grid-area: tasks;
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
-	grid-template-rows: auto auto auto auto;
+.task-card-main {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	height: 100%;
 }
 
-.task-card{
-	display: grid;
-	grid-template-columns: 50% 50%;
-	grid-template-rows: auto auto;
-	grid-template-areas: "name name"
-						 "date done";
-	justify-content: left;
-	border-color: black;
-	border-style: solid;
-	border-width: 1px;
-	border-radius: 8px;
-	box-shadow: 1px 1px gray;
-	background-color: WHITE;
-	padding-top: 10px;
-	padding-left: 10px;
-	padding-right: 10px;
-	padding-bottom: 3px;
-	margin: 3px;
-	min-width: 1fr;
-	
+.task-card-top {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.55rem;
 }
 
-.task-name{
-	grid-area: name;
+.task-card-side {
+	display: flex;
+	flex: 0 0 130px;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.9rem;
 }
 
-.task-due-date{
-	grid-area: date;
-	align-self: end;
-	width: 88px;
-	height: 20px;
-	margin-right: 10px;
+.task-state {
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.8rem;
+	padding: 0.25rem 0.7rem;
+	border-radius: 999px;
+	background: #e6f6eb;
+	color: #21633a;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
 }
 
-.done-button{
-	align-self: end;
-	justify-self: right;
-	font-size: 24px;
-	color: BLACK;
-	margin-top: 5px;
-	margin-bottom: 3px;
-
+.task-state.is-complete {
+	background: #edf1f5;
+	color: #52606d;
 }
 
-.done-button:hover{
-	color: GREEN;
+.task-due-date {
+	flex-shrink: 0;
+	font-size: 0.83rem;
+	font-weight: 600;
+	color: #6b7c8c;
+	white-space: nowrap;
 }
 
-.done-button:active{
-	color: LIGHTGREY;
+.task-card-body {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: flex-start;
+	min-height: 0;
 }
 
-@media only screen and (max-width : 800px){
+.task-name {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.4;
+	color: #18212b;
+	overflow-wrap: anywhere;
+}
 
-    .grid-container{
-	padding: 15px;
-	display: grid;
-	grid-template-columns: auto;
-	grid-template-rows: auto auto auto auto auto auto auto auto;
-	justify-content: stretch;
-	grid-template-areas: "header"
-						"button"
-						"tasks";
+.task-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.task-action-form {
+	margin: 0;
+}
+
+.task-action-form .btn {
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+.task-edit-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	border: 1px solid #d5dee7;
+	border-radius: 999px;
+	background: #ffffff;
+	color: #52606d;
+	text-decoration: none;
+}
+
+.task-edit-link:hover,
+.task-edit-link:focus {
+	color: #17324d;
+	text-decoration: none;
+	background: #f3f7fa;
+}
+
+.task-empty-state {
+	margin: 0;
+	padding: 2.5rem 1.25rem;
+	border: 1px dashed #c4d0db;
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.7);
+	color: #52606d;
+	text-align: center;
+}
+
+@media only screen and (max-width: 991px) {
+	.todo-shell {
+		padding: 1rem 1rem 1.5rem;
 	}
-	.task-name{
-		margin-right: 5px;
+
+	.todo-header {
+		padding: 1rem 1.1rem;
 	}
-	.task-list{
-	grid-area: tasks;
-	display: inline-grid;
-	grid-template-columns: auto;
-	grid-template-rows: auto auto auto auto;
+
+	.todo-title {
+		font-size: 1.7rem;
+	}
 }
+
+@media only screen and (max-width: 767px) {
+	.todo-header {
+		align-items: stretch;
+	}
+
+	.todo-header-actions {
+		justify-content: stretch;
+	}
+
+	.todo-view-switch {
+		width: 100%;
+		justify-content: space-between;
+	}
+
+	.todo-view-link {
+		flex: 1 1 0;
+	}
+
+	.todo-add-button {
+		width: 100%;
+	}
+
+	.task-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.task-card {
+		min-height: auto;
+	}
+
+	.task-card-main {
+		flex-direction: column;
+	}
+
+	.task-card-side {
+		flex-basis: auto;
+		width: 100%;
+		align-items: flex-start;
+	}
+
+	.task-card-top,
+	.task-actions {
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+	}
 }
