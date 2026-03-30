@@ -3,13 +3,13 @@
 		<div class="task-card-body">
 			<h2 class="task-name">{{ task.name }}</h2>
 		</div>
+		<div class="task-card-top">
+			<span class="task-state{% if task.complete %} is-complete{% endif %}">
+				{% if task.complete %}Done{% else %}Active{% endif %}
+			</span>
+			<span class="task-due-date">{{ task.get_date }}</span>
+		</div>
 		<div class="task-card-side">
-			<div class="task-card-top">
-				<span class="task-state{% if task.complete %} is-complete{% endif %}">
-					{% if task.complete %}Done{% else %}Active{% endif %}
-				</span>
-				<span class="task-due-date">{{ task.get_date }}</span>
-			</div>
 			<div class="task-actions">
 				<form action="{% url 'toggle_complete' task_id=task.id %}" method="post" class="task-action-form">
 					{% csrf_token %}
